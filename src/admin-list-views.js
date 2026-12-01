@@ -1,16 +1,5 @@
 'use strict';
 
-// Better defaults for the admin's list views (the tables in the Content Manager).
-//
-// Strapi's own defaults show 10 rows, start with an `id` column and sort by
-// title, which makes finding anything slow. These views are applied only while
-// a table still has Strapi's untouched default (see isUntouched), so a view
-// someone has already arranged with "Configure the view", here or on Strapi
-// Cloud, is never overwritten.
-//
-// Search (the magnifier above each table) and the Filters button work on top
-// of these views; `filterable` and `searchable` are turned on explicitly.
-
 const PAGE_SIZE = 50;
 
 const VIEWS = {
@@ -31,6 +20,12 @@ const VIEWS = {
     sortBy: 'title',
     sortOrder: 'ASC',
     labels: { lastReviewed: 'Last reviewed', updatedAt: 'Updated' },
+  },
+  'api::research.research': {
+    columns: ['title', 'researchType', 'publishedDate', 'slug', 'updatedAt'],
+    sortBy: 'publishedDate',
+    sortOrder: 'DESC',
+    labels: { researchType: 'Type', publishedDate: 'Date', updatedAt: 'Updated' },
   },
   'api::case-study.case-study': {
     columns: ['customerName', 'title', 'storyDate', 'slug', 'updatedAt'],

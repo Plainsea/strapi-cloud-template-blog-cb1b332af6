@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_elements_report_details",
+  "info": {
+    "displayName": "Report details",
+    "icon": "chartPie",
+    "description": "Headline numbers and how the data was gathered, shown in the At a glance box"
+  },
+  "options": {},
+  "attributes": {
+    "keyNumbers": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.highlight"
+    },
+    "period": {
+      "type": "string"
+    },
+    "sample": {
+      "type": "string"
+    },
+    "methodology": {
+      "type": "text"
+    }
+  }
+}

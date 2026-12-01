@@ -48,6 +48,16 @@ const TYPES = [
     seo: true,
   },
   {
+    key: 'research',
+    uid: 'api::research.research',
+    label: 'Research',
+    fields: ['title', 'slug', 'summary', 'body', 'seoTitle', 'seoDescription', 'createdAt', 'publishedAt'],
+    populate: { faq: true },
+    added: (d) => d.createdAt,
+    path: (d) => (d.slug ? `/research/${d.slug}` : null),
+    seo: true,
+  },
+  {
     key: 'caseStudy',
     uid: 'api::case-study.case-study',
     label: 'Case study',

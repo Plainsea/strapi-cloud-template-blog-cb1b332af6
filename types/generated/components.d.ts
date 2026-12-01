@@ -344,6 +344,21 @@ export interface ElementsPerson extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsReportDetails extends Struct.ComponentSchema {
+  collectionName: 'components_elements_report_details';
+  info: {
+    description: 'Headline numbers and how the data was gathered, shown in the At a glance box';
+    displayName: 'Report details';
+    icon: 'chartPie';
+  };
+  attributes: {
+    keyNumbers: Schema.Attribute.Component<'elements.highlight', true>;
+    methodology: Schema.Attribute.Text;
+    period: Schema.Attribute.String;
+    sample: Schema.Attribute.String;
+  };
+}
+
 export interface ElementsSourceLink extends Struct.ComponentSchema {
   collectionName: 'components_elements_source_links';
   info: {
@@ -380,6 +395,35 @@ export interface ElementsTab extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsTechniqueDetails extends Struct.ComponentSchema {
+  collectionName: 'components_elements_technique_details';
+  info: {
+    description: 'MITRE ATT&CK mapping for an attack technique, shown in the At a glance box';
+    displayName: 'Technique details';
+    icon: 'crosshair';
+  };
+  attributes: {
+    attackStage: Schema.Attribute.Enumeration<
+      [
+        'reconnaissance',
+        'initial-access',
+        'execution',
+        'persistence',
+        'privilege-escalation',
+        'defense-evasion',
+        'credential-access',
+        'discovery',
+        'lateral-movement',
+        'collection',
+        'exfiltration',
+        'impact',
+      ]
+    >;
+    mitreTechniques: Schema.Attribute.Text;
+    relatedCves: Schema.Attribute.Text;
+  };
+}
+
 export interface ElementsTrustSection extends Struct.ComponentSchema {
   collectionName: 'components_elements_trust_sections';
   info: {
@@ -399,6 +443,33 @@ export interface ElementsTrustSection extends Struct.ComponentSchema {
         }
       >;
     title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ElementsVulnerabilityDetails extends Struct.ComponentSchema {
+  collectionName: 'components_elements_vulnerability_details';
+  info: {
+    description: 'Facts about one vulnerability, shown in the At a glance box';
+    displayName: 'Vulnerability details';
+    icon: 'shield';
+  };
+  attributes: {
+    affectedVersions: Schema.Attribute.Text;
+    cveIds: Schema.Attribute.Text;
+    cvss: Schema.Attribute.Decimal &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 10;
+          min: 0;
+        },
+        number
+      >;
+    exploitedInTheWild: Schema.Attribute.Enumeration<['yes', 'no', 'unknown']> &
+      Schema.Attribute.DefaultTo<'unknown'>;
+    fixedVersions: Schema.Attribute.Text;
+    severity: Schema.Attribute.Enumeration<
+      ['critical', 'high', 'medium', 'low']
+    >;
   };
 }
 
@@ -465,7 +536,7 @@ export interface SharedSlider extends Struct.ComponentSchema {
 }
 
 declare module '@strapi/strapi' {
-  export module Public {
+  export namespace Public {
     export interface ComponentSchemas {
       'blocks.cards': BlocksCards;
       'blocks.checklist': BlocksChecklist;
@@ -488,9 +559,12 @@ declare module '@strapi/strapi' {
       'elements.list-item': ElementsListItem;
       'elements.metric': ElementsMetric;
       'elements.person': ElementsPerson;
+      'elements.report-details': ElementsReportDetails;
       'elements.source-link': ElementsSourceLink;
       'elements.tab': ElementsTab;
+      'elements.technique-details': ElementsTechniqueDetails;
       'elements.trust-section': ElementsTrustSection;
+      'elements.vulnerability-details': ElementsVulnerabilityDetails;
       'shared.media': SharedMedia;
       'shared.quote': SharedQuote;
       'shared.rich-text': SharedRichText;

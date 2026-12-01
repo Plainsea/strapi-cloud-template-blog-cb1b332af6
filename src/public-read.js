@@ -1,16 +1,11 @@
 'use strict';
 
-// Lets the site read these types without a token (Settings > Users & Permissions > Public).
-//
-// On Strapi Cloud this is otherwise a manual click per new type, easy to forget,
-// and the site then quietly shows nothing. Only adds missing find/findOne
-// permissions; never removes anything an editor set.
-
 const PUBLIC_READ = [
   'api::comparison.comparison',
   'api::trust-page.trust-page',
   'api::case-study.case-study',
   'api::testimonial.testimonial',
+  'api::research.research',
 ];
 
 async function ensurePublicRead(strapi) {

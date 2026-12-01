@@ -208,31 +208,25 @@ function syncBarColors() {
   }
 }
 
-// Content Manager tables show search as a magnifier button that has to be
-// clicked before the search field appears. On every table page we open it
-// straight away, so the field is always there. Strapi focuses the field when it
-// opens; that focus is dropped again so the page does not jump to the search
-// box (or pop up the keyboard on a phone) without anyone asking for it.
 const LIST_VIEW = /\/content-manager\/collection-types\/[^/]+\/?$/;
 
-// Each magnifier button is clicked at most once, so nothing can loop if the
-// admin ever changes what that button does.
-const clicked = new WeakSet();
+let searchOpenedFor = null;
 
 function openListSearch() {
-  if (!LIST_VIEW.test(window.location.pathname)) return;
+  const path = window.location.pathname;
+  if (!LIST_VIEW.test(path)) {
+    searchOpenedFor = null;
+    return;
+  }
+  if (searchOpenedFor === path) return;
 
   const button = [...document.querySelectorAll('main button')].find(
-    (b) => !b.disabled && !clicked.has(b) && b.querySelector('svg') && b.textContent.trim() === 'Search'
+    (b) => !b.disabled && b.querySelector('svg') && b.textContent.trim() === 'Search'
   );
   if (!button) return;
 
-  clicked.add(button);
+  searchOpenedFor = path;
   button.click();
-  window.setTimeout(() => {
-    const active = document.activeElement;
-    if (active instanceof HTMLInputElement && active.name === 'search' && !active.value) active.blur();
-  });
 }
 
 function keepListSearchOpen() {

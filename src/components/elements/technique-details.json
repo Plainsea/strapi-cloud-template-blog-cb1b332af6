@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_elements_technique_details",
+  "info": {
+    "displayName": "Technique details",
+    "icon": "crosshair",
+    "description": "MITRE ATT&CK mapping for an attack technique, shown in the At a glance box"
+  },
+  "options": {},
+  "attributes": {
+    "mitreTechniques": {
+      "type": "text"
+    },
+    "attackStage": {
+      "type": "enumeration",
+      "enum": [
+        "reconnaissance",
+        "initial-access",
+        "execution",
+        "persistence",
+        "privilege-escalation",
+        "defense-evasion",
+        "credential-access",
+        "discovery",
+        "lateral-movement",
+        "collection",
+        "exfiltration",
+        "impact"
+      ]
+    },
+    "relatedCves": {
+      "type": "text"
+    }
+  }
+}
