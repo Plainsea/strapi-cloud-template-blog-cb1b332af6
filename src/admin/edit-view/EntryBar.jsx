@@ -51,17 +51,13 @@ function Pill({ tone, children, title }) {
   );
 }
 
-/**
- * Strapi wraps pages in a box with overflow-x: hidden, which stops
- * position: sticky from working inside it. overflow-x: clip looks the same
- * (nothing spills sideways) but keeps sticky working, so the toolbar's
- * wrappers are switched to it while the edit view is open.
- */
+const scrollsVertically = (el) => el.scrollHeight > el.clientHeight + 1;
+
 function useStickyFriendlyAncestors(ref) {
   useEffect(() => {
     const changed = [];
     for (let el = ref.current?.parentElement; el && el !== document.body; el = el.parentElement) {
-      if (getComputedStyle(el).overflowX === 'hidden') {
+      if (getComputedStyle(el).overflowX === 'hidden' && !scrollsVertically(el)) {
         changed.push([el, el.style.overflowX]);
         el.style.overflowX = 'clip';
       }

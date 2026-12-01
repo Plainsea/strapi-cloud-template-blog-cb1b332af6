@@ -169,6 +169,50 @@ const HELP = {
     seoTitle: { description: 'Title in Google, up to ~60 characters. If empty, the title is used.' },
     seoDescription: { description: 'Text in Google, up to ~155 characters. If empty, the summary is used.' },
   },
+  'api::research.research': {
+    title: { description: 'The headline, e.g. "PHP2Shell: CVEs, Affected Versions and Fixes".' },
+    slug: {
+      description: 'Page address: plainsea.com/research/<slug>. Required to publish. Do not change it once published.',
+      placeholder: 'e.g. php2shell-cve-2026-109618',
+    },
+    publishedDate: { description: 'The date shown on the page. Also sorts /research, newest first.' },
+    researchType: {
+      description: 'Vulnerability: one CVE or issue. Report: findings from data. Technique: how an attack works. The matching details block appears below.',
+    },
+    summary: {
+      description: '2-3 sentences: the answer first. Shown at the top as "Short answer", in Google and to AI assistants.',
+    },
+    cover: { description: 'Optional. Used on the /research card and for LinkedIn and X shares.' },
+    vulnerabilityDetails: { description: 'Facts for the At a glance box. Shown when the type is Vulnerability.' },
+    reportDetails: { description: 'Headline numbers and method for the At a glance box. Shown when the type is Report.' },
+    techniqueDetails: { description: 'MITRE ATT&CK mapping for the At a glance box. Shown when the type is Technique.' },
+    body: { description: 'The full write-up. Use ## for section headings: they become the table of contents.' },
+    faq: { description: 'Common questions with short answers. Also sent to Google as FAQ data.' },
+    sources: { description: 'Where the facts come from: NVD, the vendor advisory, the fix commit. Needed for every CVE claim.' },
+    lastReviewed: { description: 'The day you last checked every fact. Shown as "Last reviewed".' },
+    relatedArticles: { description: 'Blog posts about the same topic, linked at the end of the page.' },
+    seoTitle: { description: 'Title in Google, up to ~60 characters. If empty, the title is used.' },
+    seoDescription: { description: 'Text in Google, up to ~155 characters. If empty, the summary is used.' },
+  },
+  'elements.vulnerability-details': {
+    cveIds: { description: 'One CVE per line, e.g. CVE-2026-109618.' },
+    severity: { description: 'From the vendor or NVD. Use the highest if there are several CVEs.' },
+    cvss: { description: 'Optional CVSS base score, 0-10.' },
+    affectedVersions: { description: 'One range per line, e.g. "PHP 8.1.0 to 8.1.31".' },
+    fixedVersions: { description: 'One release per line, e.g. "PHP 8.1.32".' },
+    exploitedInTheWild: { description: 'Yes only with a public source (e.g. CISA KEV). Otherwise Unknown.' },
+  },
+  'elements.report-details': {
+    keyNumbers: { description: 'Up to 3 headline numbers. Value is the big text ("38%"), caption the line under it.' },
+    period: { description: 'When the data is from, e.g. "Jul to Sep 2026".' },
+    sample: { description: 'How much data, e.g. "1,200 tests across 140 environments".' },
+    methodology: { description: '2-4 sentences on how the data was gathered and anonymised.' },
+  },
+  'elements.technique-details': {
+    mitreTechniques: { description: 'One per line with its ID, e.g. "T1078 Valid Accounts".' },
+    attackStage: { description: 'Where in an attack this happens.' },
+    relatedCves: { description: 'Optional. One CVE per line.' },
+  },
   'api::testimonial.testimonial': {
     logoOnLightBackground: {
       description: 'Turn on for a dark or coloured logo: it then sits on a white tile so it can be read on the dark site.',

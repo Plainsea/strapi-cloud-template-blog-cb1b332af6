@@ -1,0 +1,122 @@
+{
+  "kind": "collectionType",
+  "collectionName": "researches",
+  "info": {
+    "singularName": "research",
+    "pluralName": "researches",
+    "displayName": "Research",
+    "description": "Vulnerability research, reports and technique write-ups at /research on the site. With nothing published the section is hidden."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title"
+    },
+    "publishedDate": {
+      "type": "date",
+      "required": true
+    },
+    "researchType": {
+      "type": "enumeration",
+      "enum": [
+        "vulnerability",
+        "report",
+        "technique"
+      ],
+      "required": true
+    },
+    "summary": {
+      "type": "text",
+      "required": true,
+      "maxLength": 400
+    },
+    "cover": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "vulnerabilityDetails": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.vulnerability-details",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "researchType"
+            },
+            "vulnerability"
+          ]
+        }
+      }
+    },
+    "reportDetails": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.report-details",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "researchType"
+            },
+            "report"
+          ]
+        }
+      }
+    },
+    "techniqueDetails": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.technique-details",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "researchType"
+            },
+            "technique"
+          ]
+        }
+      }
+    },
+    "body": {
+      "type": "richtext",
+      "required": true
+    },
+    "faq": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.faq-item"
+    },
+    "sources": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.source-link"
+    },
+    "lastReviewed": {
+      "type": "date"
+    },
+    "relatedArticles": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::article.article"
+    },
+    "seoTitle": {
+      "type": "text"
+    },
+    "seoDescription": {
+      "type": "text"
+    }
+  }
+}
