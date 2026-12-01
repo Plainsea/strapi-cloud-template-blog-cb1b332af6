@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_elements_version_rows",
+  "info": {
+    "displayName": "Version row",
+    "icon": "layer",
+    "description": "One release line: what is affected and what fixes it"
+  },
+  "options": {},
+  "attributes": {
+    "branch": {
+      "type": "string",
+      "required": true
+    },
+    "affected": {
+      "type": "string"
+    },
+    "fixed": {
+      "type": "string"
+    }
+  }
+}

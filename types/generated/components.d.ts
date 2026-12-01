@@ -446,6 +446,20 @@ export interface ElementsTrustSection extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsVersionRow extends Struct.ComponentSchema {
+  collectionName: 'components_elements_version_rows';
+  info: {
+    description: 'One release line: what is affected and what fixes it';
+    displayName: 'Version row';
+    icon: 'layer';
+  };
+  attributes: {
+    affected: Schema.Attribute.String;
+    branch: Schema.Attribute.String & Schema.Attribute.Required;
+    fixed: Schema.Attribute.String;
+  };
+}
+
 export interface ElementsVulnerabilityDetails extends Struct.ComponentSchema {
   collectionName: 'components_elements_vulnerability_details';
   info: {
@@ -464,12 +478,21 @@ export interface ElementsVulnerabilityDetails extends Struct.ComponentSchema {
         },
         number
       >;
+    disclosedDate: Schema.Attribute.Date;
+    discoveredDate: Schema.Attribute.Date;
+    exploitedDate: Schema.Attribute.Date;
     exploitedInTheWild: Schema.Attribute.Enumeration<['yes', 'no', 'unknown']> &
       Schema.Attribute.DefaultTo<'unknown'>;
+    fixedDate: Schema.Attribute.Date;
     fixedVersions: Schema.Attribute.Text;
     severity: Schema.Attribute.Enumeration<
       ['critical', 'high', 'medium', 'low']
     >;
+    status: Schema.Attribute.Enumeration<
+      ['patch-available', 'mitigation-only', 'no-fix']
+    > &
+      Schema.Attribute.DefaultTo<'patch-available'>;
+    versions: Schema.Attribute.Component<'elements.version-row', true>;
   };
 }
 
@@ -564,6 +587,7 @@ declare module '@strapi/strapi' {
       'elements.tab': ElementsTab;
       'elements.technique-details': ElementsTechniqueDetails;
       'elements.trust-section': ElementsTrustSection;
+      'elements.version-row': ElementsVersionRow;
       'elements.vulnerability-details': ElementsVulnerabilityDetails;
       'shared.media': SharedMedia;
       'shared.quote': SharedQuote;

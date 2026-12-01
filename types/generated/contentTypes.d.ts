@@ -900,6 +900,8 @@ export interface ApiResearchResearch extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    advisoryId: Schema.Attribute.String;
+    affectedProducts: Schema.Attribute.Text;
     body: Schema.Attribute.RichText & Schema.Attribute.Required;
     cover: Schema.Attribute.Media<'images'>;
     createdAt: Schema.Attribute.DateTime;
