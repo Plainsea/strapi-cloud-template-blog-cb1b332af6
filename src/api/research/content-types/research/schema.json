@@ -20,6 +20,10 @@
       "type": "uid",
       "targetField": "title"
     },
+    "advisoryId": {
+      "type": "string",
+      "regex": "^PS-[0-9]{4}-[0-9]{3}$"
+    },
     "publishedDate": {
       "type": "date",
       "required": true
@@ -32,6 +36,9 @@
         "technique"
       ],
       "required": true
+    },
+    "affectedProducts": {
+      "type": "text"
     },
     "summary": {
       "type": "text",

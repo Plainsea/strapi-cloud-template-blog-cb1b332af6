@@ -175,14 +175,22 @@ const HELP = {
       description: 'Page address: plainsea.com/research/<slug>. Required to publish. Do not change it once published.',
       placeholder: 'e.g. php2shell-cve-2026-109618',
     },
+    advisoryId: {
+      description: 'Plainsea advisory number: PS-<year>-<number>, the next free one. Shown at the top of the page and in the /research list.',
+      placeholder: 'e.g. PS-2026-003',
+    },
     publishedDate: { description: 'The date shown on the page. Also sorts /research, newest first.' },
     researchType: {
       description: 'Vulnerability: one CVE or issue. Report: findings from data. Technique: how an attack works. The matching details block appears below.',
     },
-    summary: {
-      description: '2-3 sentences: the answer first. Shown at the top as "Short answer", in Google and to AI assistants.',
+    affectedProducts: {
+      description: 'Products this is about, one per line, e.g. "PHP" or "Apache HTTP Server". Shown as a tag and used by the product filter on /research.',
+      placeholder: 'e.g. PHP',
     },
-    cover: { description: 'Optional. Used on the /research card and for LinkedIn and X shares.' },
+    summary: {
+      description: '2-3 sentences: the answer first. Shown at the top as "Summary", in Google and to AI assistants.',
+    },
+    cover: { description: 'Optional, ideally 1200 x 630. Shown in the /research list and used for LinkedIn and X shares.' },
     vulnerabilityDetails: { description: 'Facts for the At a glance box. Shown when the type is Vulnerability.' },
     reportDetails: { description: 'Headline numbers and method for the At a glance box. Shown when the type is Report.' },
     techniqueDetails: { description: 'MITRE ATT&CK mapping for the At a glance box. Shown when the type is Technique.' },
@@ -198,9 +206,20 @@ const HELP = {
     cveIds: { description: 'One CVE per line, e.g. CVE-2026-109618.' },
     severity: { description: 'From the vendor or NVD. Use the highest if there are several CVEs.' },
     cvss: { description: 'Optional CVSS base score, 0-10.' },
-    affectedVersions: { description: 'One range per line, e.g. "PHP 8.1.0 to 8.1.31".' },
-    fixedVersions: { description: 'One release per line, e.g. "PHP 8.1.32".' },
+    affectedVersions: { description: 'Used only when the version table below is empty. One range per line.' },
+    fixedVersions: { description: 'Used only when the version table below is empty. One release per line.' },
     exploitedInTheWild: { description: 'Yes only with a public source (e.g. CISA KEV). Otherwise Unknown.' },
+    status: { description: 'Patch available, mitigation only (no fix yet, a workaround exists) or no fix.' },
+    versions: { description: 'One row per release line: what is affected and which version fixes it. Shown as a table.' },
+    discoveredDate: { description: 'Optional. When the issue was found. Dates fill the timeline on the page.' },
+    exploitedDate: { description: 'Optional. First known exploitation, only with a public source.' },
+    disclosedDate: { description: 'When the CVE or advisory was made public.' },
+    fixedDate: { description: 'When the fixed releases came out.' },
+  },
+  'elements.version-row': {
+    branch: { description: 'The release line, e.g. "PHP 8.4".' },
+    affected: { description: 'What is affected, e.g. "Before 8.4.27".' },
+    fixed: { description: 'The fixed release, e.g. "8.4.27". Leave empty if there is no fix.' },
   },
   'elements.report-details': {
     keyNumbers: { description: 'Up to 3 headline numbers. Value is the big text ("38%"), caption the line under it.' },

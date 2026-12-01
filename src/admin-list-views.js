@@ -22,10 +22,10 @@ const VIEWS = {
     labels: { lastReviewed: 'Last reviewed', updatedAt: 'Updated' },
   },
   'api::research.research': {
-    columns: ['title', 'researchType', 'publishedDate', 'slug', 'updatedAt'],
+    columns: ['advisoryId', 'title', 'researchType', 'publishedDate', 'updatedAt'],
     sortBy: 'publishedDate',
     sortOrder: 'DESC',
-    labels: { researchType: 'Type', publishedDate: 'Date', updatedAt: 'Updated' },
+    labels: { advisoryId: 'Advisory', researchType: 'Type', publishedDate: 'Date', updatedAt: 'Updated' },
   },
   'api::case-study.case-study': {
     columns: ['customerName', 'title', 'storyDate', 'slug', 'updatedAt'],
