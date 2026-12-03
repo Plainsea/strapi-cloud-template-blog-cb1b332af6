@@ -6,6 +6,7 @@ const PUBLIC_READ = [
   'api::case-study.case-study',
   'api::testimonial.testimonial',
   'api::research.research',
+  'api::compliance-page.compliance-page',
 ];
 
 async function ensurePublicRead(strapi) {

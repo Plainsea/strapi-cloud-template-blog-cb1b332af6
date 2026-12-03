@@ -38,6 +38,16 @@ const TYPES = [
     seo: true,
   },
   {
+    key: 'compliance',
+    uid: 'api::compliance-page.compliance-page',
+    label: 'Compliance',
+    fields: ['title', 'slug', 'framework', 'summary', 'appliesTo', 'notCovered', 'evidence', 'body', 'lastReviewed', 'seoTitle', 'seoDescription', 'createdAt', 'publishedAt'],
+    populate: { requirements: true, faq: true, sources: true },
+    added: (d) => d.createdAt,
+    path: (d) => (d.slug ? `/compliance/${d.slug}` : null),
+    seo: true,
+  },
+  {
     key: 'comparison',
     uid: 'api::comparison.comparison',
     label: 'Comparison',

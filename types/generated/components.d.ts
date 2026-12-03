@@ -253,6 +253,25 @@ export interface ElementsComparisonRow extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsComplianceRequirement extends Struct.ComponentSchema {
+  collectionName: 'components_elements_compliance_requirements';
+  info: {
+    description: 'One row of a compliance page table: a requirement, what it asks for and how far Plainsea covers it';
+    displayName: 'Compliance requirement';
+    icon: 'check';
+  };
+  attributes: {
+    coverage: Schema.Attribute.Enumeration<
+      ['supported', 'partly', 'not-covered']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'supported'>;
+    howPlainseaHelps: Schema.Attribute.Text;
+    reference: Schema.Attribute.String & Schema.Attribute.Required;
+    requirement: Schema.Attribute.Text & Schema.Attribute.Required;
+  };
+}
+
 export interface ElementsFact extends Struct.ComponentSchema {
   collectionName: 'components_elements_fact';
   info: {
@@ -576,6 +595,7 @@ declare module '@strapi/strapi' {
       'elements.certification': ElementsCertification;
       'elements.checklist-item': ElementsChecklistItem;
       'elements.comparison-row': ElementsComparisonRow;
+      'elements.compliance-requirement': ElementsComplianceRequirement;
       'elements.fact': ElementsFact;
       'elements.faq-item': ElementsFaqItem;
       'elements.highlight': ElementsHighlight;

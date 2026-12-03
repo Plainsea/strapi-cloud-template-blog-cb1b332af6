@@ -762,6 +762,66 @@ export interface ApiComparisonComparison extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiCompliancePageCompliancePage
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'compliance_pages';
+  info: {
+    description: "Pages at /compliance on the site: how Plainsea helps customers meet the testing requirements of a regulation or standard (NIS2, DORA, PCI DSS). Not about Plainsea's own certifications, which are on the Trust page.";
+    displayName: 'Compliance page';
+    pluralName: 'compliance-pages';
+    singularName: 'compliance-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    appliesTo: Schema.Attribute.RichText;
+    body: Schema.Attribute.RichText;
+    cover: Schema.Attribute.Media<'images'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    evidence: Schema.Attribute.RichText;
+    faq: Schema.Attribute.Component<'elements.faq-item', true>;
+    framework: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 40;
+      }>;
+    frameworkFullName: Schema.Attribute.String;
+    lastReviewed: Schema.Attribute.Date & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::compliance-page.compliance-page'
+    > &
+      Schema.Attribute.Private;
+    notCovered: Schema.Attribute.RichText;
+    publishedAt: Schema.Attribute.DateTime;
+    region: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 40;
+      }>;
+    requirements: Schema.Attribute.Component<
+      'elements.compliance-requirement',
+      true
+    >;
+    seoDescription: Schema.Attribute.Text;
+    seoTitle: Schema.Attribute.Text;
+    slug: Schema.Attribute.UID<'title'>;
+    sources: Schema.Attribute.Component<'elements.source-link', true>;
+    summary: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 400;
+      }>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
   collectionName: 'globals';
   info: {
@@ -1691,6 +1751,7 @@ declare module '@strapi/strapi' {
       'api::case-study.case-study': ApiCaseStudyCaseStudy;
       'api::category.category': ApiCategoryCategory;
       'api::comparison.comparison': ApiComparisonComparison;
+      'api::compliance-page.compliance-page': ApiCompliancePageCompliancePage;
       'api::global.global': ApiGlobalGlobal;
       'api::glossary-term.glossary-term': ApiGlossaryTermGlossaryTerm;
       'api::home-page-screenshot.home-page-screenshot': ApiHomePageScreenshotHomePageScreenshot;
