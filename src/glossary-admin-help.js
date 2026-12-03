@@ -202,6 +202,48 @@ const HELP = {
     seoTitle: { description: 'Title in Google, up to ~60 characters. If empty, the title is used.' },
     seoDescription: { description: 'Text in Google, up to ~155 characters. If empty, the summary is used.' },
   },
+  'api::compliance-page.compliance-page': {
+    title: { description: 'The page heading, as people search for it, e.g. "NIS2 Penetration Testing".' },
+    slug: {
+      description: 'Page address: plainsea.com/compliance/<slug>. Required to publish. Do not change it once published.',
+      placeholder: 'e.g. nis2-penetration-testing',
+    },
+    framework: {
+      description: 'Short name of the regulation or standard. Shown as a badge and in the /compliance list.',
+      placeholder: 'e.g. NIS2',
+    },
+    frameworkFullName: {
+      description: 'Optional official name, e.g. "Directive (EU) 2022/2555".',
+    },
+    region: {
+      description: 'Optional: where it applies, e.g. "EU" or "Global".',
+      placeholder: 'e.g. EU',
+    },
+    summary: {
+      description: '2-3 sentences: what the regulation asks for in testing and how Plainsea helps. Shown first, in Google and to AI assistants.',
+    },
+    appliesTo: { description: 'Who must comply: sectors, company size, dates. Short paragraphs or a list.' },
+    requirements: {
+      description: 'The requirements table: one row per requirement related to testing, with how far Plainsea covers it. Be honest: use Partly or Not covered where it applies.',
+    },
+    notCovered: {
+      description: 'What Plainsea does not cover for this regulation and what the customer needs besides it. Required for trust: never imply full compliance.',
+    },
+    evidence: { description: 'What the customer can show an auditor: reports, retest reports, scope records.' },
+    body: { description: 'Optional longer explanation. Use ## for section headings.' },
+    faq: { description: 'Common questions with short answers. Also sent to Google as FAQ data.' },
+    sources: { description: 'The official texts and guidance the page is based on. Needed for every requirement.' },
+    lastReviewed: { description: 'The day you last checked every fact on this page. Shown as "Last reviewed".' },
+    cover: { description: 'Optional, ideally 1200 x 630. Used for LinkedIn and X shares.' },
+    seoTitle: { description: 'Title in Google, up to ~60 characters. If empty, the title is used.' },
+    seoDescription: { description: 'Text in Google, up to ~155 characters. If empty, the summary is used.' },
+  },
+  'elements.compliance-requirement': {
+    reference: { description: 'Where it is in the text, e.g. "Article 21(2)(f)" or "Req. 11.4.1".' },
+    requirement: { description: 'What it asks for, in plain words. One or two sentences.' },
+    howPlainseaHelps: { description: 'How Plainsea supports it. Leave empty when not covered.' },
+    coverage: { description: 'Supported: Plainsea covers it. Partly: it helps, but the customer needs more. Not covered: outside what Plainsea does.' },
+  },
   'elements.vulnerability-details': {
     cveIds: { description: 'One CVE per line, e.g. CVE-2026-109618.' },
     severity: { description: 'From the vendor or NVD. Use the highest if there are several CVEs.' },

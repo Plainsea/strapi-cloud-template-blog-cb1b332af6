@@ -1,0 +1,85 @@
+{
+  "kind": "collectionType",
+  "collectionName": "compliance_pages",
+  "info": {
+    "singularName": "compliance-page",
+    "pluralName": "compliance-pages",
+    "displayName": "Compliance page",
+    "description": "Pages at /compliance on the site: how Plainsea helps customers meet the testing requirements of a regulation or standard (NIS2, DORA, PCI DSS). Not about Plainsea's own certifications, which are on the Trust page."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title"
+    },
+    "framework": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    },
+    "frameworkFullName": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "summary": {
+      "type": "text",
+      "required": true,
+      "maxLength": 400
+    },
+    "appliesTo": {
+      "type": "richtext"
+    },
+    "requirements": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.compliance-requirement"
+    },
+    "notCovered": {
+      "type": "richtext"
+    },
+    "evidence": {
+      "type": "richtext"
+    },
+    "body": {
+      "type": "richtext"
+    },
+    "faq": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.faq-item"
+    },
+    "sources": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.source-link"
+    },
+    "lastReviewed": {
+      "type": "date",
+      "required": true
+    },
+    "cover": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "seoTitle": {
+      "type": "text"
+    },
+    "seoDescription": {
+      "type": "text"
+    }
+  }
+}

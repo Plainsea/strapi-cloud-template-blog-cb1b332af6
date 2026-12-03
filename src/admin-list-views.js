@@ -27,6 +27,12 @@ const VIEWS = {
     sortOrder: 'DESC',
     labels: { advisoryId: 'Advisory', researchType: 'Type', publishedDate: 'Date', updatedAt: 'Updated' },
   },
+  'api::compliance-page.compliance-page': {
+    columns: ['framework', 'title', 'region', 'lastReviewed', 'updatedAt'],
+    sortBy: 'createdAt',
+    sortOrder: 'DESC',
+    labels: { lastReviewed: 'Last reviewed', updatedAt: 'Updated' },
+  },
   'api::case-study.case-study': {
     columns: ['customerName', 'title', 'storyDate', 'slug', 'updatedAt'],
     sortBy: 'createdAt',

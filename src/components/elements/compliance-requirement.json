@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_elements_compliance_requirements",
+  "info": {
+    "displayName": "Compliance requirement",
+    "icon": "check",
+    "description": "One row of a compliance page table: a requirement, what it asks for and how far Plainsea covers it"
+  },
+  "options": {},
+  "attributes": {
+    "reference": {
+      "type": "string",
+      "required": true
+    },
+    "requirement": {
+      "type": "text",
+      "required": true
+    },
+    "howPlainseaHelps": {
+      "type": "text"
+    },
+    "coverage": {
+      "type": "enumeration",
+      "enum": [
+        "supported",
+        "partly",
+        "not-covered"
+      ],
+      "default": "supported",
+      "required": true
+    }
+  }
+}
