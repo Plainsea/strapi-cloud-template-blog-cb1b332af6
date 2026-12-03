@@ -5,66 +5,66 @@ const PAGE_SIZE = 50;
 const VIEWS = {
   'api::article.article': {
     columns: ['title', 'category', 'dateAdded', 'author', 'slug'],
-    sortBy: 'dateAdded',
+    sortBy: 'createdAt',
     sortOrder: 'DESC',
     labels: { dateAdded: 'Date' },
   },
   'api::glossary-term.glossary-term': {
     columns: ['title', 'abbreviation', 'isPillar', 'slug', 'updatedAt'],
-    sortBy: 'title',
-    sortOrder: 'ASC',
+    sortBy: 'createdAt',
+    sortOrder: 'DESC',
     labels: { isPillar: 'Key topic', updatedAt: 'Updated' },
   },
   'api::comparison.comparison': {
     columns: ['title', 'kind', 'lastReviewed', 'slug', 'updatedAt'],
-    sortBy: 'title',
-    sortOrder: 'ASC',
+    sortBy: 'createdAt',
+    sortOrder: 'DESC',
     labels: { lastReviewed: 'Last reviewed', updatedAt: 'Updated' },
   },
   'api::research.research': {
     columns: ['advisoryId', 'title', 'researchType', 'publishedDate', 'updatedAt'],
-    sortBy: 'publishedDate',
+    sortBy: 'createdAt',
     sortOrder: 'DESC',
     labels: { advisoryId: 'Advisory', researchType: 'Type', publishedDate: 'Date', updatedAt: 'Updated' },
   },
   'api::case-study.case-study': {
     columns: ['customerName', 'title', 'storyDate', 'slug', 'updatedAt'],
-    sortBy: 'storyDate',
+    sortBy: 'createdAt',
     sortOrder: 'DESC',
     labels: { customerName: 'Customer', storyDate: 'Date', updatedAt: 'Updated' },
   },
   'api::use-case.use-case': {
     columns: ['title', 'order', 'slug', 'updatedAt'],
-    sortBy: 'order',
-    sortOrder: 'ASC',
+    sortBy: 'createdAt',
+    sortOrder: 'DESC',
     labels: { updatedAt: 'Updated' },
   },
   'api::testimonial.testimonial': {
     columns: ['authorName', 'companyName', 'authorRole', 'rating', 'order'],
-    sortBy: 'order',
-    sortOrder: 'ASC',
+    sortBy: 'createdAt',
+    sortOrder: 'DESC',
     labels: { authorName: 'Author', companyName: 'Company', authorRole: 'Role' },
   },
   'api::announcement.announcement': {
     columns: ['title', 'buttonTitle', 'link', 'updatedAt'],
-    sortBy: 'updatedAt',
+    sortBy: 'createdAt',
     sortOrder: 'DESC',
     labels: { buttonTitle: 'Button', updatedAt: 'Updated' },
   },
   'api::author.author': {
     columns: ['name', 'email', 'avatar'],
-    sortBy: 'name',
-    sortOrder: 'ASC',
+    sortBy: 'createdAt',
+    sortOrder: 'DESC',
   },
   'api::category.category': {
     columns: ['name', 'slug', 'articles'],
-    sortBy: 'name',
-    sortOrder: 'ASC',
+    sortBy: 'createdAt',
+    sortOrder: 'DESC',
   },
   'api::tag.tag': {
     columns: ['name', 'updatedAt'],
-    sortBy: 'name',
-    sortOrder: 'ASC',
+    sortBy: 'createdAt',
+    sortOrder: 'DESC',
     labels: { updatedAt: 'Updated' },
   },
   'api::tombola.tombola': {
@@ -117,4 +117,32 @@ async function setAdminListViews(strapi) {
   }
 }
 
-module.exports = setAdminListViews;
+/**
+ * One time: every collection's list view sorted by creation date, newest first, including views
+ * that were already set up. Runs once per database, so a sort changed later in the admin is kept.
+ */
+async function sortListViewsByCreatedAt(strapi) {
+  const store = strapi.store({ type: 'plugin', name: 'plainsea', key: 'list-views-sorted-by-created-at' });
+  if (await store.get()) return;
+
+  const service = strapi.plugin('content-manager').service('content-types');
+  for (const model of Object.values(strapi.contentTypes)) {
+    if (!model.uid.startsWith('api::') || model.kind !== 'collectionType') continue;
+
+    const configuration = await service.findConfiguration(model);
+    if (!configuration.metadatas?.createdAt?.list?.sortable) continue;
+
+    const { uid: _uid, ...rest } = configuration;
+    await service.updateConfiguration(model, {
+      ...rest,
+      settings: { ...configuration.settings, defaultSortBy: 'createdAt', defaultSortOrder: 'DESC' },
+    });
+    strapi.log.info(`[admin-list-views] Sorted ${model.uid} by created date`);
+  }
+  await store.set({ value: true });
+}
+
+module.exports = async (strapi) => {
+  await setAdminListViews(strapi);
+  await sortListViewsByCreatedAt(strapi);
+};
