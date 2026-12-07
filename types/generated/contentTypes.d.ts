@@ -1010,6 +1010,42 @@ export interface ApiResearchResearch extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiSonarQuestionSonarQuestion
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'sonar_questions';
+  info: {
+    description: 'Questions visitors asked Sonar, the AI assistant on the website, and its answers. Stored anonymously (no IP, no visitor ID; emails and phone numbers are masked) and deleted after 12 months.';
+    displayName: 'Sonar question';
+    pluralName: 'sonar-questions';
+    singularName: 'sonar-question';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    answer: Schema.Attribute.Text;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    demoOffered: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::sonar-question.sonar-question'
+    > &
+      Schema.Attribute.Private;
+    model: Schema.Attribute.String;
+    page: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    question: Schema.Attribute.Text & Schema.Attribute.Required;
+    turn: Schema.Attribute.Integer;
+    unanswered: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiTagTag extends Struct.CollectionTypeSchema {
   collectionName: 'tags';
   info: {
@@ -1756,6 +1792,7 @@ declare module '@strapi/strapi' {
       'api::glossary-term.glossary-term': ApiGlossaryTermGlossaryTerm;
       'api::home-page-screenshot.home-page-screenshot': ApiHomePageScreenshotHomePageScreenshot;
       'api::research.research': ApiResearchResearch;
+      'api::sonar-question.sonar-question': ApiSonarQuestionSonarQuestion;
       'api::tag.tag': ApiTagTag;
       'api::testimonial.testimonial': ApiTestimonialTestimonial;
       'api::tombola.tombola': ApiTombolaTombola;

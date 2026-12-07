@@ -79,6 +79,12 @@ const VIEWS = {
     sortOrder: 'DESC',
     labels: { IsWinner: 'Winner', createdAt: 'Signed up' },
   },
+  'api::sonar-question.sonar-question': {
+    columns: ['question', 'page', 'unanswered', 'demoOffered', 'createdAt'],
+    sortBy: 'createdAt',
+    sortOrder: 'DESC',
+    labels: { demoOffered: 'Demo offered', createdAt: 'Asked' },
+  },
 };
 
 /** Strapi's generated default: an `id` first column and 10 rows a page. */
