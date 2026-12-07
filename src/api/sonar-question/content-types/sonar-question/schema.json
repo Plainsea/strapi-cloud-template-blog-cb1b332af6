@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "sonar_questions",
+  "info": {
+    "singularName": "sonar-question",
+    "pluralName": "sonar-questions",
+    "displayName": "Sonar question",
+    "description": "Questions visitors asked Sonar, the AI assistant on the website, and its answers. Stored anonymously (no IP, no visitor ID; emails and phone numbers are masked) and deleted after 12 months."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "question": {
+      "type": "text",
+      "required": true
+    },
+    "answer": {
+      "type": "text"
+    },
+    "page": {
+      "type": "string"
+    },
+    "turn": {
+      "type": "integer"
+    },
+    "unanswered": {
+      "type": "boolean",
+      "default": false
+    },
+    "demoOffered": {
+      "type": "boolean",
+      "default": false
+    },
+    "model": {
+      "type": "string"
+    }
+  }
+}
