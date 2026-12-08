@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_elements_sonar_suggestions",
+  "info": {
+    "displayName": "Sonar suggestion",
+    "icon": "message",
+    "description": "A question visitors can click to ask Sonar. Keep it short, and pick one Sonar answers well."
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    }
+  }
+}

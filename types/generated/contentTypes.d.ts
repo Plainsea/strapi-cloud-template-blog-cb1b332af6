@@ -1046,6 +1046,45 @@ export interface ApiSonarQuestionSonarQuestion
   };
 }
 
+export interface ApiSonarSettingSonarSetting extends Struct.SingleTypeSchema {
+  collectionName: 'sonar_settings';
+  info: {
+    description: 'The questions Sonar, the AI assistant on the website, suggests when a chat starts. Page suggestions apply to a path and everything under it, for example /compliance or /compare/cobalt-vs-plainsea; the longest matching path wins. Other pages show the default suggestions.';
+    displayName: 'Sonar settings';
+    pluralName: 'sonar-settings';
+    singularName: 'sonar-setting';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::sonar-setting.sonar-setting'
+    > &
+      Schema.Attribute.Private;
+    pageSuggestions: Schema.Attribute.Component<
+      'elements.sonar-page-suggestions',
+      true
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    suggestions: Schema.Attribute.Component<'elements.sonar-suggestion', true> &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 4;
+        },
+        number
+      >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiTagTag extends Struct.CollectionTypeSchema {
   collectionName: 'tags';
   info: {
@@ -1793,6 +1832,7 @@ declare module '@strapi/strapi' {
       'api::home-page-screenshot.home-page-screenshot': ApiHomePageScreenshotHomePageScreenshot;
       'api::research.research': ApiResearchResearch;
       'api::sonar-question.sonar-question': ApiSonarQuestionSonarQuestion;
+      'api::sonar-setting.sonar-setting': ApiSonarSettingSonarSetting;
       'api::tag.tag': ApiTagTag;
       'api::testimonial.testimonial': ApiTestimonialTestimonial;
       'api::tombola.tombola': ApiTombolaTombola;
