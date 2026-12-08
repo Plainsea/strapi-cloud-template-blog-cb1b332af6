@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_elements_sonar_page_suggestions",
+  "info": {
+    "displayName": "Sonar page suggestions",
+    "icon": "layout",
+    "description": "Suggestions for one page or section of the site, shown instead of the default ones"
+  },
+  "options": {},
+  "attributes": {
+    "path": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200,
+      "regex": "^/[^ ]*$"
+    },
+    "suggestions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.sonar-suggestion",
+      "required": true,
+      "min": 1,
+      "max": 4
+    }
+  }
+}

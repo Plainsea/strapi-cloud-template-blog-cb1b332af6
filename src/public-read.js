@@ -7,6 +7,7 @@ const PUBLIC_READ = [
   'api::testimonial.testimonial',
   'api::research.research',
   'api::compliance-page.compliance-page',
+  'api::sonar-setting.sonar-setting',
 ];
 
 async function ensurePublicRead(strapi) {

@@ -378,6 +378,47 @@ export interface ElementsReportDetails extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsSonarPageSuggestions extends Struct.ComponentSchema {
+  collectionName: 'components_elements_sonar_page_suggestions';
+  info: {
+    description: 'Suggestions for one page or section of the site, shown instead of the default ones';
+    displayName: 'Sonar page suggestions';
+    icon: 'layout';
+  };
+  attributes: {
+    path: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+      }>;
+    suggestions: Schema.Attribute.Component<'elements.sonar-suggestion', true> &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 4;
+          min: 1;
+        },
+        number
+      >;
+  };
+}
+
+export interface ElementsSonarSuggestion extends Struct.ComponentSchema {
+  collectionName: 'components_elements_sonar_suggestions';
+  info: {
+    description: 'A question visitors can click to ask Sonar. Keep it short, and pick one Sonar answers well.';
+    displayName: 'Sonar suggestion';
+    icon: 'message';
+  };
+  attributes: {
+    text: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+  };
+}
+
 export interface ElementsSourceLink extends Struct.ComponentSchema {
   collectionName: 'components_elements_source_links';
   info: {
@@ -603,6 +644,8 @@ declare module '@strapi/strapi' {
       'elements.metric': ElementsMetric;
       'elements.person': ElementsPerson;
       'elements.report-details': ElementsReportDetails;
+      'elements.sonar-page-suggestions': ElementsSonarPageSuggestions;
+      'elements.sonar-suggestion': ElementsSonarSuggestion;
       'elements.source-link': ElementsSourceLink;
       'elements.tab': ElementsTab;
       'elements.technique-details': ElementsTechniqueDetails;

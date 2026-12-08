@@ -1,0 +1,27 @@
+{
+  "kind": "singleType",
+  "collectionName": "sonar_settings",
+  "info": {
+    "singularName": "sonar-setting",
+    "pluralName": "sonar-settings",
+    "displayName": "Sonar settings",
+    "description": "The questions Sonar, the AI assistant on the website, suggests when a chat starts. Page suggestions apply to a path and everything under it, for example /compliance or /compare/cobalt-vs-plainsea; the longest matching path wins. Other pages show the default suggestions."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "suggestions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.sonar-suggestion",
+      "max": 4
+    },
+    "pageSuggestions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.sonar-page-suggestions"
+    }
+  }
+}
