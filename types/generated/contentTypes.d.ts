@@ -1085,6 +1085,130 @@ export interface ApiSonarSettingSonarSetting extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiSurveyPageSurveyPage extends Struct.CollectionTypeSchema {
+  collectionName: 'survey_pages';
+  info: {
+    description: 'One page of questions in the survey. Pages run in Order; a page with Show if conditions appears only when the earlier answers match, which is how the survey branches. The texts before and after the questions are in Survey.';
+    displayName: 'Survey page';
+    pluralName: 'survey-pages';
+    singularName: 'survey-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    branchLabel: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    key: Schema.Attribute.String & Schema.Attribute.Required;
+    lead: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::survey-page.survey-page'
+    > &
+      Schema.Attribute.Private;
+    order: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    publishedAt: Schema.Attribute.DateTime;
+    questions: Schema.Attribute.Component<'survey.question', true>;
+    section: Schema.Attribute.String;
+    showIf: Schema.Attribute.Component<'survey.condition', true>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiSurveyResponseSurveyResponse
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'survey_responses';
+  info: {
+    description: 'One submitted survey: its answers by question code and option key, the pages it went through, the version and how long it took. No name, company or IP is stored. Email is filled only when the person asked for the results report and agreed to it.';
+    displayName: 'Survey response';
+    pluralName: 'survey-responses';
+    singularName: 'survey-response';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    answers: Schema.Attribute.JSON &
+      Schema.Attribute.Required &
+      Schema.Attribute.CustomField<'global::survey-answers'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    durationSec: Schema.Attribute.Integer &
+      Schema.Attribute.CustomField<'global::survey-duration'>;
+    email: Schema.Attribute.Email;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::survey-response.survey-response'
+    > &
+      Schema.Attribute.Private;
+    pages: Schema.Attribute.JSON &
+      Schema.Attribute.CustomField<'global::survey-pages'>;
+    publishedAt: Schema.Attribute.DateTime;
+    surveyVersion: Schema.Attribute.Integer &
+      Schema.Attribute.CustomField<'global::survey-version'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiSurveySurvey extends Struct.SingleTypeSchema {
+  collectionName: 'survey';
+  info: {
+    description: 'The survey at /cybersecurity-readiness-survey: the texts before and after the questions. The questions are in Survey page.';
+    displayName: 'Survey';
+    pluralName: 'surveys';
+    singularName: 'survey';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    afterQuestions: Schema.Attribute.Component<'survey.section', false> &
+      Schema.Attribute.Required;
+    archive: Schema.Attribute.JSON & Schema.Attribute.Private;
+    beforeSurvey: Schema.Attribute.Component<'survey.section', false> &
+      Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    hideFromSearch: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::survey.survey'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    reportSignup: Schema.Attribute.Component<'survey.report-signup', false>;
+    seoDescription: Schema.Attribute.Text;
+    seoTitle: Schema.Attribute.String;
+    thankYou: Schema.Attribute.Component<'survey.section', false> &
+      Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    version: Schema.Attribute.Integer &
+      Schema.Attribute.CustomField<'global::survey-version'> &
+      Schema.Attribute.DefaultTo<1>;
+  };
+}
+
 export interface ApiTagTag extends Struct.CollectionTypeSchema {
   collectionName: 'tags';
   info: {
@@ -1833,6 +1957,9 @@ declare module '@strapi/strapi' {
       'api::research.research': ApiResearchResearch;
       'api::sonar-question.sonar-question': ApiSonarQuestionSonarQuestion;
       'api::sonar-setting.sonar-setting': ApiSonarSettingSonarSetting;
+      'api::survey-page.survey-page': ApiSurveyPageSurveyPage;
+      'api::survey-response.survey-response': ApiSurveyResponseSurveyResponse;
+      'api::survey.survey': ApiSurveySurvey;
       'api::tag.tag': ApiTagTag;
       'api::testimonial.testimonial': ApiTestimonialTestimonial;
       'api::tombola.tombola': ApiTombolaTombola;

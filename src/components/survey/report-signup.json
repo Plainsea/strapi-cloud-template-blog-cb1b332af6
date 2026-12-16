@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_survey_report_signups",
+  "info": {
+    "displayName": "Report signup",
+    "icon": "envelop",
+    "description": "The optional email field for the results report, on the last step."
+  },
+  "options": {},
+  "attributes": {
+    "question": {
+      "type": "string",
+      "required": true
+    },
+    "hint": {
+      "type": "text"
+    },
+    "consent": {
+      "type": "richtext",
+      "required": true
+    }
+  }
+}

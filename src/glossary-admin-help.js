@@ -322,6 +322,79 @@ const HELP = {
       description: '2-4 sentences. Answer first, then details.',
     },
   },
+  'api::survey.survey': {
+    beforeSurvey: {
+      label: 'Before the survey',
+      description: 'The first screen, before any question: small label, title (also the survey name), text and the start button.',
+    },
+    afterQuestions: {
+      label: 'After the questions',
+      description: 'The last screen before sending: small label, title, the consent checkbox text (in Body) and the submit button.',
+    },
+    reportSignup: {
+      label: 'Report signup',
+      description: 'Optional email field on the last step for people who want the results report. Leave empty to hide it. The email is saved with the answers in Survey response.',
+    },
+    thankYou: {
+      label: 'Thank you',
+      description: 'Shown after the answers are sent: small label, title and text. No button.',
+    },
+    version: {
+      description: 'Set automatically. When a published question changes after answers have come in, the version goes up by 1, and Survey results keeps the questions of every version.',
+    },
+    hideFromSearch: { description: 'On: Google does not list the survey; people reach it only by link.' },
+  },
+  'survey.section': {
+    label: { description: 'Small text above the title, e.g. "Market research survey".' },
+    title: { description: 'The heading.' },
+    body: { description: 'The text. Markdown: paragraphs and bullet lists. In After the questions: the consent checkbox text.' },
+    buttonLabel: { description: 'Before the survey: e.g. "Start the survey". After the questions: e.g. "Submit". Thank you: leave empty.' },
+  },
+  'survey.report-signup': {
+    question: { description: 'Shown above the email field, e.g. "Would you like a copy of the results report?"' },
+    hint: { description: 'Small text under it, e.g. what the email is used for.' },
+    consent: {
+      description: 'The GDPR checkbox shown once an email is typed; it must be ticked to send. Markdown: links like [Privacy Notice](/privacy) open in a new tab. It must be ticked before an email can be sent.',
+    },
+  },
+  'api::survey-page.survey-page': {
+    order: { description: 'Position in the survey: lower first. Leave gaps (10, 20, 30) so a page can go in between later.' },
+    key: { description: 'Short ID saved with each response, e.g. "b1". Lowercase letters, digits and dashes. Do not change once there are responses.' },
+    section: { description: 'Small text above the page title, e.g. "Section B · Developer track".' },
+    branchLabel: { description: 'Optional. Shown as "Your track: ..." on pages of a branch, e.g. "Developer track".' },
+    showIf: { description: 'Empty: everyone sees the page. Otherwise only people whose earlier answers match all conditions. This is how the survey branches.' },
+    questions: { description: 'Questions in the order shown.' },
+  },
+  'survey.question': {
+    code: { description: 'Unique in the survey, e.g. B8. Answers are saved under it, so do not change it once there are responses.' },
+    type: {
+      description: 'single: one answer. multiple: several. scale: 1 to 5 plus "Don\'t know". grid: several statements rated 1 to 5 (rows go in Options). rank: put the top N in order. text: free text.',
+    },
+    text: { description: 'The question. May be empty only for a grid, when the page text introduces it.' },
+    hint: { description: 'Small text under the question, e.g. "Pick up to 2."' },
+    required: { description: 'On: people cannot go to the next page without answering.' },
+    maxChoices: { description: 'Only for multiple: the most options someone can pick. Empty: no limit.' },
+    rankCount: { description: 'Only for rank: how many places to fill, e.g. 3.' },
+    lowLabel: { description: 'Scale and grid: what 1 means, e.g. "Strongly disagree".' },
+    highLabel: { description: 'Scale and grid: what 5 means, e.g. "Strongly agree".' },
+    options: { description: 'The answers to choose from. For a grid, the statements (rows); each row key is then its own code, e.g. B1.' },
+    showIf: { description: 'Empty: always shown on this page. Otherwise only when earlier answers match all conditions.' },
+  },
+  'survey.option': {
+    key: {
+      description: 'Short ID saved instead of the text, e.g. "phishing". Change the label freely, but not the key once there are responses.',
+    },
+    label: { description: 'The text people see.' },
+    exclusive: { description: 'On for "None" or "Don\'t know": picking it clears the other options.' },
+    other: { description: 'On for "Other": shows a box to type the answer.' },
+  },
+  'survey.condition': {
+    question: { description: 'Code of an earlier question, e.g. A1.' },
+    operator: {
+      description: 'is_one_of: the answer is one of the values. is_not_one_of: answered, but none of the values. has_answer_other_than: answered with something besides the values (e.g. besides None). is_answered: any answer.',
+    },
+    values: { description: 'Option keys separated by commas, e.g. developer, devops. For a scale or grid: 1 to 5 or dont_know.' },
+  },
 };
 
 async function applyHelp(service, model, fields) {

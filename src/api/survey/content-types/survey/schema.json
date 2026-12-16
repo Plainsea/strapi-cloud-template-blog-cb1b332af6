@@ -1,0 +1,58 @@
+{
+  "kind": "singleType",
+  "collectionName": "survey",
+  "info": {
+    "singularName": "survey",
+    "pluralName": "surveys",
+    "displayName": "Survey",
+    "description": "The survey at /cybersecurity-readiness-survey: the texts before and after the questions. The questions are in Survey page."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "beforeSurvey": {
+      "type": "component",
+      "repeatable": false,
+      "component": "survey.section",
+      "required": true
+    },
+    "afterQuestions": {
+      "type": "component",
+      "repeatable": false,
+      "component": "survey.section",
+      "required": true
+    },
+    "reportSignup": {
+      "type": "component",
+      "repeatable": false,
+      "component": "survey.report-signup"
+    },
+    "thankYou": {
+      "type": "component",
+      "repeatable": false,
+      "component": "survey.section",
+      "required": true
+    },
+    "version": {
+      "type": "customField",
+      "customField": "global::survey-version",
+      "default": 1
+    },
+    "hideFromSearch": {
+      "type": "boolean",
+      "default": true
+    },
+    "seoTitle": {
+      "type": "string"
+    },
+    "seoDescription": {
+      "type": "text"
+    },
+    "archive": {
+      "type": "json",
+      "private": true
+    }
+  }
+}

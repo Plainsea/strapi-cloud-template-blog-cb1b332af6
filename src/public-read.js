@@ -8,6 +8,8 @@ const PUBLIC_READ = [
   'api::research.research',
   'api::compliance-page.compliance-page',
   'api::sonar-setting.sonar-setting',
+  'api::survey.survey',
+  'api::survey-page.survey-page',
 ];
 
 async function ensurePublicRead(strapi) {

@@ -1,0 +1,49 @@
+{
+  "kind": "collectionType",
+  "collectionName": "survey_pages",
+  "info": {
+    "singularName": "survey-page",
+    "pluralName": "survey-pages",
+    "displayName": "Survey page",
+    "description": "One page of questions in the survey. Pages run in Order; a page with Show if conditions appears only when the earlier answers match, which is how the survey branches. The texts before and after the questions are in Survey."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "order": {
+      "type": "integer",
+      "required": true,
+      "min": 0
+    },
+    "key": {
+      "type": "string",
+      "required": true,
+      "regex": "^[a-z0-9-]+$"
+    },
+    "section": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "lead": {
+      "type": "text"
+    },
+    "branchLabel": {
+      "type": "string"
+    },
+    "showIf": {
+      "type": "component",
+      "repeatable": true,
+      "component": "survey.condition"
+    },
+    "questions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "survey.question"
+    }
+  }
+}
