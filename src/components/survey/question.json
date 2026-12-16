@@ -1,0 +1,56 @@
+{
+  "collectionName": "components_survey_questions",
+  "info": {
+    "displayName": "Survey question",
+    "icon": "question",
+    "description": "One question of a survey page."
+  },
+  "options": {},
+  "attributes": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "regex": "^[A-Za-z0-9_-]+$"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": ["single", "multiple", "scale", "grid", "rank", "text"],
+      "default": "single",
+      "required": true
+    },
+    "text": {
+      "type": "text"
+    },
+    "hint": {
+      "type": "string"
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "maxChoices": {
+      "type": "integer",
+      "min": 1
+    },
+    "rankCount": {
+      "type": "integer",
+      "min": 1
+    },
+    "lowLabel": {
+      "type": "string"
+    },
+    "highLabel": {
+      "type": "string"
+    },
+    "options": {
+      "type": "component",
+      "repeatable": true,
+      "component": "survey.option"
+    },
+    "showIf": {
+      "type": "component",
+      "repeatable": true,
+      "component": "survey.condition"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "survey_responses",
+  "info": {
+    "singularName": "survey-response",
+    "pluralName": "survey-responses",
+    "displayName": "Survey response",
+    "description": "One submitted survey: its answers by question code and option key, the pages it went through, the version and how long it took. No name, company or IP is stored. Email is filled only when the person asked for the results report and agreed to it."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "email": {
+      "type": "email"
+    },
+    "surveyVersion": {
+      "type": "customField",
+      "customField": "global::survey-version"
+    },
+    "durationSec": {
+      "type": "customField",
+      "customField": "global::survey-duration"
+    },
+    "pages": {
+      "type": "customField",
+      "customField": "global::survey-pages"
+    },
+    "answers": {
+      "type": "customField",
+      "customField": "global::survey-answers",
+      "required": true
+    }
+  }
+}

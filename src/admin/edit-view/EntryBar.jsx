@@ -53,6 +53,14 @@ function Pill({ tone, children, title }) {
 
 const scrollsVertically = (el) => el.scrollHeight > el.clientHeight + 1;
 
+// The page's scroll area is clipped when the form is still short (fields that load later, such as
+// the survey Answers, make it taller). Once a clipped element outgrows a parent that hides overflow,
+// its content would be cut off with no way to scroll, so it gets its scrolling back.
+const cutOff = (el) => {
+  const parent = el.parentElement;
+  return !!parent && getComputedStyle(parent).overflowY === 'hidden' && el.offsetHeight > parent.clientHeight + 1;
+};
+
 function useStickyFriendlyAncestors(ref) {
   useEffect(() => {
     const changed = [];
@@ -62,7 +70,16 @@ function useStickyFriendlyAncestors(ref) {
         el.style.overflowX = 'clip';
       }
     }
-    return () => changed.forEach(([el, value]) => (el.style.overflowX = value));
+    const observer = new ResizeObserver(() => {
+      for (const [el, value] of changed) {
+        if (el.style.overflowX === 'clip' && cutOff(el)) el.style.overflowX = value;
+      }
+    });
+    changed.forEach(([el]) => observer.observe(el));
+    return () => {
+      observer.disconnect();
+      changed.forEach(([el, value]) => (el.style.overflowX = value));
+    };
   }, [ref]);
 }
 

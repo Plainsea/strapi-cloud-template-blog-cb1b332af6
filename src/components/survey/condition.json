@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_survey_conditions",
+  "info": {
+    "displayName": "Survey condition",
+    "icon": "filter",
+    "description": "Show only if an earlier answer matches. With several conditions, all must match."
+  },
+  "options": {},
+  "attributes": {
+    "question": {
+      "type": "string",
+      "required": true
+    },
+    "operator": {
+      "type": "enumeration",
+      "enum": ["is_one_of", "is_not_one_of", "has_answer_other_than", "is_answered"],
+      "default": "is_one_of",
+      "required": true
+    },
+    "values": {
+      "type": "string"
+    }
+  }
+}

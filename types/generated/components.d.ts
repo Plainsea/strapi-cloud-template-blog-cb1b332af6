@@ -618,6 +618,106 @@ export interface SharedSlider extends Struct.ComponentSchema {
   };
 }
 
+export interface SurveyCondition extends Struct.ComponentSchema {
+  collectionName: 'components_survey_conditions';
+  info: {
+    description: 'Show only if an earlier answer matches. With several conditions, all must match.';
+    displayName: 'Survey condition';
+    icon: 'filter';
+  };
+  attributes: {
+    operator: Schema.Attribute.Enumeration<
+      ['is_one_of', 'is_not_one_of', 'has_answer_other_than', 'is_answered']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'is_one_of'>;
+    question: Schema.Attribute.String & Schema.Attribute.Required;
+    values: Schema.Attribute.String;
+  };
+}
+
+export interface SurveyOption extends Struct.ComponentSchema {
+  collectionName: 'components_survey_options';
+  info: {
+    description: 'An answer option of a question, or a statement (row) of a rating grid.';
+    displayName: 'Survey option';
+    icon: 'bulletList';
+  };
+  attributes: {
+    exclusive: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    key: Schema.Attribute.String & Schema.Attribute.Required;
+    label: Schema.Attribute.Text & Schema.Attribute.Required;
+    other: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+  };
+}
+
+export interface SurveyQuestion extends Struct.ComponentSchema {
+  collectionName: 'components_survey_questions';
+  info: {
+    description: 'One question of a survey page.';
+    displayName: 'Survey question';
+    icon: 'question';
+  };
+  attributes: {
+    code: Schema.Attribute.String & Schema.Attribute.Required;
+    highLabel: Schema.Attribute.String;
+    hint: Schema.Attribute.String;
+    lowLabel: Schema.Attribute.String;
+    maxChoices: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    options: Schema.Attribute.Component<'survey.option', true>;
+    rankCount: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    required: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    showIf: Schema.Attribute.Component<'survey.condition', true>;
+    text: Schema.Attribute.Text;
+    type: Schema.Attribute.Enumeration<
+      ['single', 'multiple', 'scale', 'grid', 'rank', 'text']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'single'>;
+  };
+}
+
+export interface SurveyReportSignup extends Struct.ComponentSchema {
+  collectionName: 'components_survey_report_signups';
+  info: {
+    description: 'The optional email field for the results report, on the last step.';
+    displayName: 'Report signup';
+    icon: 'envelop';
+  };
+  attributes: {
+    consent: Schema.Attribute.RichText & Schema.Attribute.Required;
+    hint: Schema.Attribute.Text;
+    question: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SurveySection extends Struct.ComponentSchema {
+  collectionName: 'components_survey_sections';
+  info: {
+    description: 'A text screen of the survey: a small label, a title, the text and a button.';
+    displayName: 'Survey section';
+    icon: 'file';
+  };
+  attributes: {
+    body: Schema.Attribute.RichText;
+    buttonLabel: Schema.Attribute.String;
+    label: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
@@ -657,6 +757,11 @@ declare module '@strapi/strapi' {
       'shared.rich-text': SharedRichText;
       'shared.seo': SharedSeo;
       'shared.slider': SharedSlider;
+      'survey.condition': SurveyCondition;
+      'survey.option': SurveyOption;
+      'survey.question': SurveyQuestion;
+      'survey.report-signup': SurveyReportSignup;
+      'survey.section': SurveySection;
     }
   }
 }

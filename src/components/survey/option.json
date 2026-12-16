@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_survey_options",
+  "info": {
+    "displayName": "Survey option",
+    "icon": "bulletList",
+    "description": "An answer option of a question, or a statement (row) of a rating grid."
+  },
+  "options": {},
+  "attributes": {
+    "key": {
+      "type": "string",
+      "required": true,
+      "regex": "^[A-Za-z0-9_-]+$"
+    },
+    "label": {
+      "type": "text",
+      "required": true
+    },
+    "exclusive": {
+      "type": "boolean",
+      "default": false
+    },
+    "other": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

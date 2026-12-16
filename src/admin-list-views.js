@@ -85,6 +85,18 @@ const VIEWS = {
     sortOrder: 'DESC',
     labels: { demoOffered: 'Demo offered', createdAt: 'Asked' },
   },
+  'api::survey-page.survey-page': {
+    columns: ['order', 'title', 'section', 'branchLabel'],
+    sortBy: 'order',
+    sortOrder: 'ASC',
+    labels: { branchLabel: 'Branch' },
+  },
+  'api::survey-response.survey-response': {
+    columns: ['email', 'surveyVersion', 'durationSec', 'createdAt'],
+    sortBy: 'createdAt',
+    sortOrder: 'DESC',
+    labels: { surveyVersion: 'Version', durationSec: 'Seconds', createdAt: 'Submitted' },
+  },
 };
 
 /** Strapi's generated default: an `id` first column and 10 rows a page. */

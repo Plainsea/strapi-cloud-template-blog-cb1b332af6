@@ -1,7 +1,7 @@
 import favicon from './extensions/favicon.ico';
 import logo from './extensions/plainsea-mark.svg';
 import { EntryBar } from './edit-view/EntryBar.jsx';
-import { ChartPie, Clock, Lightning, Pencil, WarningCircle } from '@strapi/icons';
+import { ChartPie, Clock, Lightning, Pencil, PresentationChart, WarningCircle } from '@strapi/icons';
 
 // Admin panel customisations.
 //
@@ -14,6 +14,18 @@ import { ChartPie, Clock, Lightning, Pencil, WarningCircle } from '@strapi/icons
 const DROPDOWN_CSS = `
 [data-radix-popper-content-wrapper] [role="listbox"] {
   max-height: min(24rem, var(--radix-popper-available-height, 24rem)) !important;
+}
+`;
+
+// Content Manager menu: everything for the survey (Survey, Survey page, Survey response) goes to the
+// bottom of its list, so it is not mixed in with the website's content. The list is a flex column,
+// so CSS order moves them without touching Strapi's menu.
+const SURVEY_MENU_CSS = `
+nav li:has(> a[href*="/api::survey."]),
+nav li:has(> a[href*="/api::survey-"]),
+nav li:has(> * > a[href*="/api::survey."]),
+nav li:has(> * > a[href*="/api::survey-"]) {
+  order: 1;
 }
 `;
 
@@ -369,6 +381,44 @@ export default {
   },
 
   register(app) {
+    // The Answers field of a Survey response, shown as questions and answers in words.
+    app.customFields.register({
+      name: 'survey-answers',
+      type: 'json',
+      intlLabel: { id: 'plainsea.survey-answers', defaultMessage: 'Survey answers' },
+      intlDescription: { id: 'plainsea.survey-answers.description', defaultMessage: 'Answers of one survey response, shown in words.' },
+      components: { Input: () => import('./survey-results/SurveyAnswersField.jsx') },
+    });
+    // The Pages field of a Survey response, shown as the page titles in order.
+    app.customFields.register({
+      name: 'survey-pages',
+      type: 'json',
+      intlLabel: { id: 'plainsea.survey-pages', defaultMessage: 'Survey pages' },
+      intlDescription: { id: 'plainsea.survey-pages.description', defaultMessage: 'Pages one survey response went through.' },
+      components: { Input: () => import('./survey-results/SurveyPagesField.jsx') },
+    });
+    // Version and time of a Survey response, shown as text and not editable.
+    app.customFields.register(
+      [
+        ['survey-version', 'Survey version', 'The survey version the person answered.'],
+        ['survey-duration', 'Survey duration', 'How long the person took, in seconds.'],
+      ].map(([name, label, description]) => ({
+        name,
+        type: 'integer',
+        intlLabel: { id: `plainsea.${name}`, defaultMessage: label },
+        intlDescription: { id: `plainsea.${name}.description`, defaultMessage: description },
+        components: { Input: () => import('./survey-results/SurveyInfoField.jsx') },
+      })),
+    );
+    // Survey results: charts, filters and export for the website surveys (./survey-results/).
+    app.addMenuLink({
+      to: 'survey-results',
+      icon: PresentationChart,
+      intlLabel: { id: 'plainsea.survey-results', defaultMessage: 'Survey results' },
+      Component: () => import('./survey-results/SurveyResults.jsx'),
+      permissions: [{ action: 'plugin::content-manager.explorer.read', subject: 'api::survey-response.survey-response' }],
+    });
+
     const widgets = () => import('./dashboard/widgets.jsx');
     app.widgets.register([
       {
@@ -413,7 +463,7 @@ export default {
 
     const style = document.createElement('style');
     style.setAttribute('data-plainsea', 'dropdown-height');
-    style.textContent = DROPDOWN_CSS + KPI_ROW_CSS + EDIT_VIEW_CSS;
+    style.textContent = DROPDOWN_CSS + KPI_ROW_CSS + EDIT_VIEW_CSS + SURVEY_MENU_CSS;
     document.head.appendChild(style);
 
     syncBarColors();

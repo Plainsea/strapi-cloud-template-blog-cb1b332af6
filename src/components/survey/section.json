@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_survey_sections",
+  "info": {
+    "displayName": "Survey section",
+    "icon": "file",
+    "description": "A text screen of the survey: a small label, a title, the text and a button."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "richtext"
+    },
+    "buttonLabel": {
+      "type": "string"
+    }
+  }
+}
